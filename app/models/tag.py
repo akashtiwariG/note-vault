@@ -12,5 +12,13 @@ class Tag(Base):
     user: Mapped["User"] = relationship( back_populates="tags" ) 
     notes: Mapped[list["Note"]] = relationship( secondary=note_tags, back_populates="tags" ) 
     
+    # `notes` above includes trashed notes. `active_notes` only loads notes that are
+    # not in the trash; it is read-only (viewonly) so writes still go through `notes`.
+    active_notes: Mapped[list["Note"]] = relationship(
+        secondary=note_tags,
+        primaryjoin=lambda: Tag.id == note_tags.c.tag_id,
+        secondaryjoin="and_(Note.id == note_tags.c.note_id, Note.deleted_at.is_(None))",
+        viewonly=True,
+    )
     def __repr__(self) -> str: 
         return f"<Tag id={self.id} name={self.name}>"
