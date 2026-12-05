@@ -16,6 +16,11 @@ class Note(Base):
     updated_at: Mapped[datetime] = mapped_column( server_default=func.now(), onupdate=func.now() ) 
     user: Mapped["User"] = relationship( back_populates="notes" ) 
     tags: Mapped[list["Tag"]] = relationship( secondary=note_tags, back_populates="notes" ) 
+    deleted_at: Mapped[datetime|None] = mapped_column(index=True)
+
+    @property
+    def is_deleted(self) -> bool:
+        return self.deleted_at is not None
 
     def __repr__(self) -> str: 
         return f"<Note id={self.id} title={self.title}>"

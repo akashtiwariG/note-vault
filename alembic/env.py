@@ -9,7 +9,7 @@ alembic_config.set_main_option("sqlalchemy.url",settings.database_url.replace("%
 
 if alembic_config.config_file_name is not None:     
     fileConfig(alembic_config.config_file_name)   
-    target_metadata = Base.metadata   
+target_metadata = Base.metadata   
     
 def run_migrations_offline() -> None:     
     context.configure(url=alembic_config.get_main_option("sqlalchemy.url"),         
